@@ -1,0 +1,38 @@
+/* Global background */
+html, body {
+  min-height: 100%;
+}
+body {
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.pixelated { image-rendering: pixelated; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-special: 'Special Elite', cursive;
+}
+
+html, body {
+  @apply min-h-screen bg-black text-white;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Overlay utility */
+.bg-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  pointer-events: none;
+}
